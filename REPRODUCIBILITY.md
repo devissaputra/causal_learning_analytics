@@ -1,4 +1,28 @@
-# Reproducibility Protocol
+# Reproducing the OULAD CCC/2014J analysis
+
+[Public preprint](https://arxiv.org/abs/2611.27005) · [Archived result fields and checksums](docs/evidence-2026-12-18.md) · [Verification history](docs/2026_manuscript_evidence_reconciliation.md)
+
+## Check stored values
+
+Run this read-only check from the repository root using standard Python 3 with assertions enabled. It reads the archived results without downloading learner records or training models.
+
+```sh
+python scripts/verify_2026_manuscript_evidence.py
+```
+
+## Recompute from source data
+
+Use a separate working copy because the analysis writes generated files. The following commands assume Python 3.11, access to the public data sources and a POSIX shell. Direct package versions are listed in [requirements-repro.txt](requirements-repro.txt). Platform libraries and transitive dependencies can vary.
+
+```sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-repro.txt
+python scripts/run_oulad_study.py --module CCC --presentation 2014J --bootstrap 1000
+python scripts/verify_2026_manuscript_evidence.py
+```
+
+Compare the source fingerprints, cohort sizes, definitions and reported precision with the [pinned evidence](docs/evidence-2026-12-18.md). A byte-level difference in generated JSON can reflect execution metadata. Investigate numerical differences before changing the reference files. Keep learner-level data outside version control.
 
 ## Development environment
 
@@ -6,9 +30,9 @@
     source .venv/bin/activate
     pip install -r requirements.txt
     python -m unittest discover -s tests -v
-    python scripts/run_oulad_study.py
+    python scripts/run_oulad_study.py --module CCC --presentation 2014J --bootstrap 1000
 
-## Professor-facing reproduction environment
+## Pinned environment
 
 Use Python 3.11 and the checked-in top-level pins:
 
@@ -16,7 +40,7 @@ Use Python 3.11 and the checked-in top-level pins:
     source .venv/bin/activate
     pip install -r requirements-repro.txt
     python -m unittest discover -s tests -v
-    python scripts/run_oulad_study.py
+    python scripts/run_oulad_study.py --module CCC --presentation 2014J --bootstrap 1000
 
 The empirical GitHub Actions workflow runs the test suite before the real-data study.
 

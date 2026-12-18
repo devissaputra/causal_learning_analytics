@@ -10,7 +10,7 @@ OULAD CCC 2014J, day-30 landmark; 1,820 complete supported cases.
 
 ## Design
 
-Eligibility precedes exposure assignment; propensity weighting, balance/overlap diagnostics, full-refit bootstrap and overlap-weighted sensitivity.
+Eligibility and submission history are assessed at day 30. The analysis uses propensity weighting, balance and overlap diagnostics, a full-refit bootstrap and an overlap-weighted sensitivity analysis.
 
 ## Calculation and interpretation
 
@@ -26,8 +26,11 @@ Selected recorded values (units and context shown). Full precision below is for 
 |---|---:|---|---|
 | Analysis cases | 1820 | count | `sample_size` |
 | Raw contrast | 0.3742962702322309 | proportion difference | `raw_mean_difference` |
-| Hájek weighted contrast | 0.3861104115308514 | proportion difference | `ipw_ate_hajek` |
-| Effective sample size | 509.5228012320698 | weighted count | `weight_diagnostics.overall_ess` |
+| Hájek weighted contrast | 0.38611041153085035 | proportion difference | `ipw_ate_hajek` |
+| Primary 95% interval | `[0.3242251977371366, 0.4446753992869758]` | propensity refitted | `full_refit_bootstrap.interval` |
+| Secondary 95% interval | `[0.32670279667872204, 0.44460955965156906]` | propensity fixed | `hajek_ate_ci` |
+| Overlap-weighted contrast | 0.3260659651759402 | different target population | `overlap_weighting_sensitivity.estimate` |
+| Effective sample size | 509.52280123207373 | weighted count | `weight_diagnostics.overall_ess` |
 
 Source: [results/oulad_metrics.json](results/oulad_metrics.json). Values resolve directly from this file when figures are regenerated.
 

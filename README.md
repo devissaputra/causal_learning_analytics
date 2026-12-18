@@ -1,23 +1,44 @@
-> **Manuscript provenance note (7 November 2026):** The 6 November 2026 OULAD PDF is more recent than the manuscript overview under `paper/paper.md`. The paper's **primary full-refit bootstrap interval** [0.3242, 0.4447] is stored at `results/oulad_metrics.json -> full_refit_bootstrap.interval`; the older field `hajek_ate_ci` [0.3267, 0.4446] is the **secondary fixed-propensity interval**, not an erroneous alternative. See [the evidence reconciliation note](docs/2026_manuscript_evidence_reconciliation.md) for the exact values, reproducibility status and outstanding citation checks.
+# Early Assessment Submission and Subsequent Course Outcome
 
-# Causal Learning Analytics — OULAD Day-30 Landmark
+**[Read the preprint](https://arxiv.org/abs/2611.27005)** · [Check the reported numbers](docs/evidence-2026-12-18.md) · [Reproduction instructions](REPRODUCIBILITY.md) · [Manuscript versions](docs/2026_manuscript_evidence_reconciliation.md)
 
-This study asks a deliberately narrow observational question: among learners still eligible at day 30, what adjusted contrast in favorable final outcome is associated with submitting at least one non-banked assessment by that landmark? The design separates eligibility, exposure, and later outcome timing so the analysis does not quietly mix early withdrawal with treatment assignment.
+Devis Wawan Saputra (2026). *[Early Assessment Submission and Subsequent Course Outcome: A Day-30 Landmark Observational Analysis of OULAD with Explicit Weighting Diagnostics](https://arxiv.org/abs/2611.27005)*. arXiv:2611.27005. Preprint. This manuscript has not been peer reviewed.
 
-The recorded Hájek contrast is 0.3861, with a full-refit bootstrap interval of roughly 0.3242 to 0.4447, but the analysis flags extreme weights, limited effective sample size, and residual imbalance. An overlap-weighted sensitivity analysis yields 0.3261 for a different target population. These are observational contrasts; unmeasured confounding and selection remain barriers to claiming that requiring early submission would improve outcomes.
+## What does early submission tell us about later outcomes?
 
-## Start here
+I compared learners still enrolled on day 30 of OULAD module CCC, presentation 2014J. Of 1,983 eligible registrations, 133 lacked a required covariate and 30 more fell outside supported categories. The analysis compared 1,624 early submitters with 196 other learners.
 
-- [Calculations, evidence and verification scope](CALCULATIONS.md)
-- [Figure sources and exact numerical paths](docs/figure_spec.json)
-- [Working paper](paper/paper.md)
-- [Data and provenance](DATA.md)
+| Analysis | Difference in favorable outcomes | 95% bootstrap interval |
+| --- | ---: | ---: |
+| Hájek weighting, propensity refit in each sample (primary) | 38.61 percentage points | 32.42 to 44.47 |
+| Same contrast, propensity fixed (secondary) | 38.61 percentage points | 32.67 to 44.46 |
+| Overlap weighting, propensity refit (different target population) | 32.61 percentage points | 26.67 to 38.70 |
+
+The effective sample size was about 510, the maximum weight was 38.64 and measured imbalance remained. Assessment completion can contribute directly to passing. The association cannot establish that moving a deadline or requiring submission would improve outcomes.
+
+[Results JSON](results/oulad_metrics.json) · [Calculations](CALCULATIONS.md) · [Data](DATA.md) · [Study design](docs/research_protocol.md) · [Analysis script](scripts/run_oulad_study.py) · [Earlier manuscript overview](paper/paper.md)
+
+## Check the results
+
+Run this read-only check from the repository root using standard Python 3 with assertions enabled. It reads the archived results without downloading learner records or training models.
+
+```sh
+python scripts/verify_2026_manuscript_evidence.py
+```
+
+| Run | Verified scope |
+| --- | --- |
+| [39684326436](https://github.com/devissaputra/causal_learning_analytics/actions/runs/39684326436) | Separate primary-cohort calculation on the verification branch. |
+| [39779476102](https://github.com/devissaputra/causal_learning_analytics/actions/runs/39779476102) | Supplementary cross-presentation analysis on a research branch. |
+| [42346106737](https://github.com/devissaputra/causal_learning_analytics/actions/runs/42346106737) | Compilation and unit tests on main. This job did not refit the empirical models. |
+
+All three runs succeeded. The calculation branches and the unit-test branch have different scopes. Their status does not certify exact correspondence with every manuscript table.
 
 ![Study question, data, design and interpretation](assets/review_overview.svg)
 
 ![Defined calculation and source-linked evidence](assets/review_calculations.svg)
 
-**Review scope:** 45 existing unittest checks passed. The complete data/model experiment was not rerun in this review. Stored empirical results were inspected, not independently reproduced from raw data.
+**Earlier review scope:** 45 existing unittest checks passed. The complete data/model experiment was not rerun in this review. Stored empirical results were inspected, not independently reproduced from raw data.
 
 ## Detailed project documentation
 
@@ -94,7 +115,7 @@ Categorical variables are one-hot encoded rather than forced into arbitrary line
 15. Generate empirical propensity, balance, weight and sensitivity figures.
 16. Preserve causal non-claims and review flags.
 
-## Reproduce
+## Reproduce the primary cohort
 
 For normal development:
 
@@ -102,15 +123,11 @@ For normal development:
     source .venv/bin/activate
     pip install -r requirements.txt
     python -m unittest discover -s tests -v
-    python scripts/run_oulad_study.py
+    python scripts/run_oulad_study.py --module CCC --presentation 2014J --bootstrap 1000
 
-For the professor-facing reproduction environment, use requirements-repro.txt.
+For the pinned environment, use [requirements-repro.txt](requirements-repro.txt).
 
-A specific cohort can be frozen only by supplying both arguments:
-
-    python scripts/run_oulad_study.py --module CCC --presentation 2014J
-
-Supplying only one is rejected.
+Supply the module and presentation together. The runner rejects a single cohort argument.
 
 ## Evidence map
 
@@ -127,7 +144,8 @@ Supplying only one is rejected.
 | Machine-readable empirical record | results/oulad_metrics.json |
 | Generated empirical summary | results/summary.md |
 | Empirical figures | results/figures/ |
-| Manuscript | paper/paper.md |
+| Public preprint | [arXiv:2611.27005](https://arxiv.org/abs/2611.27005) |
+| Earlier overview | [paper/paper.md](paper/paper.md) |
 | Ethics and non-claims | ETHICS.md |
 | Evidence contract | RESEARCH_BUNDLE.md |
 

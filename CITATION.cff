@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it."
+message: "Cite this software with the revision used. For the associated preprint, cite Devis Wawan Saputra (2026), arXiv:2611.27005."
 title: "Causal Learning Analytics"
 type: software
 authors:
@@ -8,3 +8,13 @@ authors:
 repository-code: "https://github.com/devissaputra/causal_learning_analytics"
 license: MIT
 version: 0.2.0
+
+references:
+  - type: generic
+    title: "Early Assessment Submission and Subsequent Course Outcome: A Day-30 Landmark Observational Analysis of OULAD with Explicit Weighting Diagnostics"
+    authors:
+      - family-names: "Saputra"
+        given-names: "Devis Wawan"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.27005"
+    notes: "Preprint, arXiv:2611.27005"

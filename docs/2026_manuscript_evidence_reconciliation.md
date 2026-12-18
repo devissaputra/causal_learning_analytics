@@ -1,10 +1,14 @@
-## Authoritative uploaded PDF fingerprint
+# Public preprint and verification record
+
+**Updated 18 December 2026.** Cite the [public preprint](https://arxiv.org/abs/2611.27005). The fingerprint below identifies the November review copy only. The [dated evidence guide](evidence-2026-12-18.md) identifies the result files and the checks performed. Exact source-to-preprint correspondence remains unverified.
+
+## Review copy fingerprint
 
 - Supplied manuscript edition: **6 November 2026**, 9 pages.
 - PDF SHA-256: `dd942859428140bc2fbe59428a39d5b130b6f887a02800815b969271d7a31281`.
 - This fingerprint identifies the uploaded reviewer-facing PDF, which is **not stored as an exact binary file in this repository**. It does not certify a matching LaTeX source or arXiv ZIP.
 
-# Manuscript and numerical provenance reconciliation (7 November 2026)
+## Manuscript and numerical provenance reconciliation (7 November 2026)
 
 This file explains how the 6 November 2026 OULAD PDF relates to the repository's stored numerical outputs. It is an audit note, not peer review or proof of causal identification.
 
@@ -24,11 +28,21 @@ The overlap-weighted observational contrast is 0.3260659651759402, with **full-r
 
 See also `results/summary.md`, which correctly reports both intervals and labels the primary bootstrap.
 
-## Manuscript and repository edition
+### Manuscript and repository edition
 
-The supplied PDF is dated 6 November 2026 and contains additional cross-presentation studies and references. The default-branch `paper/paper.md` and README are earlier overview materials, not a proven line-by-line match for the final PDF. Their earlier statement that "the complete experiment was not rerun in this review" describes that review's scope; it must not be mistaken for a denial of later independent GitHub Actions reproduction.
+The supplied PDF is dated 6 November 2026 and contains additional cross-presentation studies and references. The default-branch `paper/paper.md` and the README reviewed on 7 November were earlier overview materials, not a proven line-by-line match for the final PDF. Their earlier statement that "the complete experiment was not rerun in this review" describes that review's scope; it must not be mistaken for a denial of later independent GitHub Actions reproduction.
 
 A previous independent verification run for the primary cohort is recorded in [Actions run 39684326436](https://github.com/devissaputra/causal_learning_analytics/actions/runs/39684326436) and completed successfully. The manuscript cites later supplementary runs; those artifact and commit links require their own version-by-version confirmation. The latest arXiv-ready source package is not established by the default-branch `paper/paper.md`.
+
+## Verified run scope, 18 December 2026
+
+| Run | Verified scope |
+| --- | --- |
+| [39684326436](https://github.com/devissaputra/causal_learning_analytics/actions/runs/39684326436) | Separate primary-cohort calculation on the verification branch. |
+| [39779476102](https://github.com/devissaputra/causal_learning_analytics/actions/runs/39779476102) | Supplementary cross-presentation analysis on a research branch. |
+| [42346106737](https://github.com/devissaputra/causal_learning_analytics/actions/runs/42346106737) | Compilation and unit tests on main. This job did not refit the empirical models. |
+
+All three runs succeeded. The calculation branches and the unit-test branch have different scopes. Their status does not certify exact correspondence with every manuscript table.
 
 ## Literature verification completed for the two 2026 Wu citations
 
