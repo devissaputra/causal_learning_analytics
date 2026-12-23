@@ -1,0 +1,18 @@
+name: V2 clean dependency check
+on:
+  push:
+    branches: [oulad-v2-reproducibility]
+  workflow_dispatch:
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r v2/requirements.txt
+          .venv/bin/python -m pip check
+          .venv/bin/python -c "import numpy,pandas,sklearn,scipy,matplotlib; print(numpy.__version__, pandas.__version__, sklearn.__version__, scipy.__version__, matplotlib.__version__)"
