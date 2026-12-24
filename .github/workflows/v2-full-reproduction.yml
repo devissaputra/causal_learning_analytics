@@ -1,0 +1,27 @@
+name: OULAD V2 full reproduction
+on:
+  push:
+    branches: [oulad-v2-reproducibility]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - run: pip install -r v2/requirements.txt && pip check
+      - name: Retrieve public dataset
+        run: curl --fail --location --retry 3 'https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip' -o "$RUNNER_TEMP/oulad.zip"
+      - name: Execute and compare
+        run: OULAD_ZIP="$RUNNER_TEMP/oulad.zip" bash v2/reproduce.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reproduction-outputs
+          path: v2/run/
+          if-no-files-found: warn
