@@ -87,3 +87,7 @@ Reproduction of the numbers does not independently validate the causal identific
 ## Environment replay audit (26 December 2026)
 
 [Successful GitHub Actions run](https://github.com/devissaputra/causal_learning_analytics/actions/runs/51915175120) at revision `c227c0fe44695c9a3579e0b80ad4e7570d5c744e` resolved dependencies in a fresh Python 3.11 environment, replayed the resolved package list in a second environment, checked package consistency, ran tests and checked archived numerical evidence. [Audit artifact](https://github.com/devissaputra/causal_learning_analytics/actions/runs/51915175120/artifacts/17899740360) contains the resolved package list and runtime metadata; GitHub reports expiry on 26 March 2027. Download and retain it for longer-term reuse. This is a platform-specific package-version snapshot, not a hash-locked cross-platform environment or a fresh raw-data experiment.
+
+## Fresh raw-data reproduction (26 December 2026)
+
+[Read-only reproduction run 51918558426](https://github.com/devissaputra/causal_learning_analytics/actions/runs/51918558426) completed successfully at revision `4022087484abd2314fb28d5537f59f62de9dc9df`. The workflow reran CCC/2014J with 1,000 bootstrap iterations and passed the archived-evidence verifier before and after recomputation. Generated aggregate outputs were uploaded separately; canonical results were not overwritten. This is automated reproduction, not independent third-party validation or exhaustive manuscript reconciliation.
