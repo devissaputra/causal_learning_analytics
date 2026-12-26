@@ -83,3 +83,7 @@ The primary bootstrap seed is stored in generated metrics. Propensity-model fitt
 Exact floating-point output can vary with Python, numerical libraries, operating system and low-level linear algebra. requirements-repro.txt pins the top-level empirical packages used by the research workflow, while generated metrics record the actual runtime versions.
 
 Reproduction of the numbers does not independently validate the causal identification assumptions.
+
+## Environment replay audit (26 December 2026)
+
+[Successful GitHub Actions run](https://github.com/devissaputra/causal_learning_analytics/actions/runs/51915175120) at revision `c227c0fe44695c9a3579e0b80ad4e7570d5c744e` resolved dependencies in a fresh Python 3.11 environment, replayed the resolved package list in a second environment, checked package consistency, ran tests and checked archived numerical evidence. [Audit artifact](https://github.com/devissaputra/causal_learning_analytics/actions/runs/51915175120/artifacts/17899740360) contains the resolved package list and runtime metadata; GitHub reports expiry on 26 March 2027. Download and retain it for longer-term reuse. This is a platform-specific package-version snapshot, not a hash-locked cross-platform environment or a fresh raw-data experiment.
