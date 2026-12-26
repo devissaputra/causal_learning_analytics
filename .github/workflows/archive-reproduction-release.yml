@@ -1,0 +1,28 @@
+name: Archive verified reproduction release
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/archive-reproduction-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive successful reproduction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh run view 51918558426 --json conclusion --jq .conclusion)" = success
+          mkdir evidence
+          gh run download 51918558426 -n raw-data-reproduction -D evidence
+          test -n "$(find evidence -type f -print -quit)"
+          (cd evidence && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS)
+          tar -czf reproduction-evidence.tar.gz evidence SHA256SUMS
+          sha256sum reproduction-evidence.tar.gz > reproduction-evidence.tar.gz.sha256
+          gh release create reproduction-2026-12-26 reproduction-evidence.tar.gz reproduction-evidence.tar.gz.sha256 --target "$(gh run view 51918558426 --json headSha --jq .headSha)" --title "Verified computational reproduction — 2026-12-26" --notes "Archives aggregate evidence from successful workflow 51918558426. Automated reproduction only; not peer review or independent validation."
