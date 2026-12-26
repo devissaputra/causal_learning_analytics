@@ -1,0 +1,42 @@
+name: Read-only raw data reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/raw-data-reproduction.yml'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install -r requirements-repro.txt
+          python -m pip check
+          mkdir -p reproduction-audit
+          python -m pip freeze > reproduction-audit/environment.txt
+          git rev-parse HEAD > reproduction-audit/revision.txt
+      - name: Verify archived evidence before recomputation
+        run: python scripts/verify_2026_manuscript_evidence.py
+      - name: Recompute from source
+        run: |
+          python scripts/run_oulad_study.py --module CCC --presentation 2014J --bootstrap 1000
+      - name: Check recomputed evidence
+        run: python scripts/verify_2026_manuscript_evidence.py
+      - name: Preserve aggregate outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-data-reproduction
+          path: |
+            reproduction-audit/
+            results/oulad_metrics.json
+            results/summary.md
+          if-no-files-found: warn
