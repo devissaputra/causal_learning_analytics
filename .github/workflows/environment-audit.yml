@@ -1,0 +1,45 @@
+name: Research environment audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/environment-audit.yml'
+permissions:
+  contents: read
+jobs:
+  environment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Resolve dependencies in isolated environment
+        run: |
+          python -m venv /tmp/research-resolve
+          /tmp/research-resolve/bin/python -m pip install -r requirements-repro.txt
+          mkdir -p audit-output
+          /tmp/research-resolve/bin/python -m pip check
+          /tmp/research-resolve/bin/python -m pip freeze > audit-output/requirements-resolved.txt
+          /tmp/research-resolve/bin/python -m pip --version > audit-output/pip-version.txt
+          /tmp/research-resolve/bin/python -c 'import platform,sys; print(sys.version); print(platform.platform()); print(platform.machine())' > audit-output/runtime.txt
+          git rev-parse HEAD > audit-output/revision.txt
+          lscpu > audit-output/cpu.txt
+      - name: Reinstall resolved dependencies and verify
+        run: |
+          python -m venv /tmp/research-replay
+          /tmp/research-replay/bin/python -m pip install -r audit-output/requirements-resolved.txt
+          /tmp/research-replay/bin/python -m pip check
+          /tmp/research-replay/bin/python -m pip freeze > audit-output/requirements-replayed.txt
+          diff -u audit-output/requirements-resolved.txt audit-output/requirements-replayed.txt
+          /tmp/research-replay/bin/python -m unittest discover -s tests -v
+          /tmp/research-replay/bin/python scripts/verify_2026_manuscript_evidence.py
+      - name: Archive audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-environment-audit
+          path: audit-output/
+          if-no-files-found: warn
