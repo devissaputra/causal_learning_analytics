@@ -8,6 +8,7 @@ Devis Wawan Saputra (2026). *[Early Assessment Submission and Subsequent Course 
 
 | Review task | Entry point |
 | --- | --- |
+| Inspect research architecture and traceability | [Research pipeline](docs/research_pipeline.md) |
 | Understand the data and provenance | [DATA.md](DATA.md) |
 | Inspect the reported values and checksums | [Archived evidence](docs/evidence-2026-12-18.md) |
 | Recompute or check stored results | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) |
