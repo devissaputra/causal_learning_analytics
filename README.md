@@ -4,6 +4,19 @@
 
 Devis Wawan Saputra (2026). *[Early Assessment Submission and Subsequent Course Outcome: A Day-30 Landmark Observational Analysis of OULAD with Explicit Weighting Diagnostics](https://arxiv.org/abs/2611.27005)*. arXiv:2611.27005. Preprint. This manuscript has not been peer reviewed.
 
+## Quick technical review
+
+| Review task | Entry point |
+| --- | --- |
+| Understand the data and provenance | [DATA.md](DATA.md) |
+| Inspect the reported values and checksums | [Archived evidence](docs/evidence-2026-12-18.md) |
+| Recompute or check stored results | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) |
+| Inspect automated tests | [tests/](tests/) |
+| Cite the software | [CITATION.cff](CITATION.cff) |
+| Review software reuse terms | [MIT license](LICENSE) |
+
+The reproduction requirements pin direct dependencies, not the complete transitive or system environment. Cite the exact Git revision used. The software license does not replace upstream dataset access and reuse terms.
+
 ## What does early submission tell us about later outcomes?
 
 I compared learners still enrolled on day 30 of OULAD module CCC, presentation 2014J. Of 1,983 eligible registrations, 133 lacked a required covariate and 30 more fell outside supported categories. The analysis compared 1,624 early submitters with 196 other learners.
